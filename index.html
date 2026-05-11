@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>MathDuo — Derivadas e Integrales</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Confetti canvas -->
+  <canvas id="confetti-canvas"></canvas>
+
+  <!-- ===== PANTALLA DE INICIO ===== -->
+  <div id="start-screen" class="screen active">
+    <div class="start-logo">∫∂</div>
+    <h1>MathDuo</h1>
+    <p class="subtitle">Aprende derivadas e integrales<br>jugando. Sin excusas.</p>
+
+    <div class="section-label">ELIGE UN TEMA</div>
+    <div class="topic-grid">
+      <button class="topic-btn sel" data-t="deriv" onclick="selTopic(this,'deriv')">
+        <span class="topic-icon">∂</span>
+        <span class="topic-name">Derivadas</span>
+        <span class="topic-sub">Reglas de diferenciación</span>
+      </button>
+      <button class="topic-btn" data-t="integ" onclick="selTopic(this,'integ')">
+        <span class="topic-icon">∫</span>
+        <span class="topic-name">Integrales</span>
+        <span class="topic-sub">Antiderivadas y técnicas</span>
+      </button>
+    </div>
+
+    <div class="section-label">DIFICULTAD</div>
+    <div class="diff-grid">
+      <button class="diff-btn sel" data-d="easy" onclick="selDiff(this,'easy')">
+        <span class="diff-icon">🌱</span>
+        <span class="diff-name">Básico</span>
+        <span class="diff-sub">Polinomios</span>
+      </button>
+      <button class="diff-btn" data-d="med" onclick="selDiff(this,'med')">
+        <span class="diff-icon">⚡</span>
+        <span class="diff-name">Intermedio</span>
+        <span class="diff-sub">Trig + exp</span>
+      </button>
+      <button class="diff-btn" data-d="hard" onclick="selDiff(this,'hard')">
+        <span class="diff-icon">🔥</span>
+        <span class="diff-name">Avanzado</span>
+        <span class="diff-sub">Técnicas mixtas</span>
+      </button>
+    </div>
+
+    <button class="start-btn" onclick="startGame()">Comenzar lección →</button>
+  </div>
+
+  <!-- ===== PANTALLA DE JUEGO ===== -->
+  <div id="game-screen" class="screen">
+
+    <!-- Topbar -->
+    <div class="topbar">
+      <div id="hearts-display" class="hearts"></div>
+      <div class="progress-wrap">
+        <div class="progress-track">
+          <div class="progress-fill" id="progress-fill"></div>
+        </div>
+        <span class="progress-label" id="progress-label">1/10</span>
+      </div>
+      <span id="streak-display" class="streak">🔥 0</span>
+    </div>
+
+    <!-- XP Bar -->
+    <div class="xp-row">
+      <span id="level-label" class="level-pill">Nv 1</span>
+      <div class="xp-bar-wrap"><div class="xp-bar" id="xp-bar"></div></div>
+      <span id="xp-label" class="xp-num">0 XP</span>
+    </div>
+
+    <!-- Pregunta -->
+    <div class="question-card" id="question-card">
+      <span class="mode-badge" id="mode-badge">Opción múltiple</span>
+      <p id="pregunta"></p>
+      <div class="hint-box" id="hint-box">
+        <span class="hint-icon">💡</span>
+        <small id="hint-text"></small>
+      </div>
+    </div>
+
+    <!-- Opciones múltiples -->
+    <div id="mc-zone"></div>
+
+    <!-- Zona de input -->
+    <div id="input-zone" style="display:none">
+      <input type="text" id="respuesta" placeholder="Escribe la respuesta..."
+             onkeydown="if(event.key==='Enter') verificar()">
+      <button class="check-btn" onclick="verificar()">Verificar ✓</button>
+    </div>
+
+    <!-- Feedback -->
+    <div id="feedback-box"></div>
+
+    <!-- Botón siguiente -->
+    <button id="next-btn" style="display:none" onclick="nextQuestion()">Siguiente →</button>
+
+  </div>
+
+  <!-- ===== PANTALLA DE RESULTADOS ===== -->
+  <div id="end-screen" class="screen">
+    <div class="trophy-wrap">
+      <div class="big" id="end-emoji">🎉</div>
+      <div class="glow-ring"></div>
+    </div>
+    <h2 id="end-title">¡Sesión completada!</h2>
+    <p id="end-sub"></p>
+
+    <div class="stats-row">
+      <div class="stat-box">
+        <strong id="stat-correct">0</strong>
+        <span>Correctas</span>
+      </div>
+      <div class="stat-box">
+        <strong id="stat-streak">0</strong>
+        <span>Racha máx</span>
+      </div>
+      <div class="stat-box">
+        <strong id="stat-xp">0</strong>
+        <span>XP ganado</span>
+      </div>
+      <div class="stat-box">
+        <strong id="stat-acc">0%</strong>
+        <span>Precisión</span>
+      </div>
+    </div>
+
+    <div class="end-actions">
+      <button class="start-btn" onclick="restartGame()">Jugar de nuevo →</button>
+      <button class="ghost-btn" onclick="show('start-screen')">Cambiar modo</button>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
